@@ -1,7 +1,12 @@
 # Creating a Card
+A card is a combination of 3 things:
+* A CardData script
+* A Sprite for the art
+* A Stat Block. 
 
+All of these things exist together in a single folder inside the `Assets/Resources/Cards` directory.
 ## Creating the folder
-All cards exist within the `Assets/Resources/Cards` folder, to create a new card, navigate to that folder from the project menu and right click
+To create a new card colder, navigate to the `Assets/Resources/Cards` directory from the project menu and right click
 
 ![](https://puu.sh/GxweN/4f57006409.png)
 
