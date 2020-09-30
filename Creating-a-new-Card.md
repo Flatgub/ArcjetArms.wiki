@@ -72,71 +72,28 @@ _Ignore this for now, leave it as it is, the feature isn't done yet._
 
 ### Filling out `CardBehaviour()`
 
-`CardBehaviour()` is the most important function in a CardData script, as it defines what a card does when its played. Using `CPunch` as an example, lets go over the various things a card behaviour might need to do:
-```cs
-public override IEnumerator CardBehaviour(CardActionResult outcome)
-{
-    //get a list of adjacent entities
-    List<Entity> adjacentEnts = GridHelper.GetAdjacentEntities(GameplayContext.Grid,GameplayContext.Player.Position);
+`CardBehaviour()` is the most important function in a CardData script, as it defines what a card does when its played. 
+Card behaviours have one input, a `CardActionResult` called `outcome`, at the end of your card behaviour, you must call either `outcome.Complete()` or `outcome.Cancel()`, to tell the game whether your card was successfully used or not. For example, if your card requires the player to select a location, but they don't choose any location, your code should do nothing and call `outcome.Cancel()` instead.
 
-    //let the player select one of the adjacent enties
-    SingleEntityResult target = GameplayContext.Ui.OfferSingleEntitySelection(adjacentEnts);
+CardBehaviours are written as a coroutine, and as such you can use statments like `yield return new WaitUntil` to pause execution until certain events have happened, such as waiting for the user to make a selection.
 
-    //wait for the player to make a selection
-    yield return new WaitUntil(target.IsReadyOrCancelled);
-
-    // If the player didn't cancel the selection
-    if (!target.WasCancelled())
-    {
-        //hit 'em
-        Entity victim = target.GetResult();
-        GameplayContext.Player.DealDamageTo(victim, baseDamage);
-        GameplayContext.Player.TriggerAttackEvent(victim);
-        outcome.Complete();
-    }
-    else
-    {
-        outcome.Cancel();
-    }
-}
-```
-Lets break this down step by step,
-#### Getting Adjacent enemies
-
-Punch is a melee attack, so we only want to be able to target enemies that are adjacent to the player. To get a list of enemies that are adjacent to the player we do:
-```cs
-List<Entity> adjacentEnts = GridHelper.GetAdjacentEntities(GameplayContext.Grid, GameplayContext.Player.Position);
-```
-`GameplayContext` is an static class which contains useful information such as references to the grid, the player, the UI, and other things. `GridHelper` is another static class and it contains various helpful methods (See also: [[Useful Helper Functions to Know About]]). In this case, we're using `GetAdjacentEntities`, which requires a reference to the grid we're using, and the position we want to check around, we can get both of these from the `GameplayContext` object. This gives us a list of all the entities that are next to that location, which we can then use for the next step.
-
-#### Having the player select one enemy to attack
-
-This step is easy, we want to ask the player to select a single entity as a target from the list we just got, which we can do using 
-```cs
-SingleEntityResult target = GameplayContext.Ui.OfferSingleEntitySelection(adjacentEnts);
-```
-We get a reference to the UI from `GameplayContext`, and then ask the UI to offer the player a selection using `OfferSingleEntitySelection`, this takes a list of possible entities and asks the player to select only one of them, and then gives us back the result!
-However, it takes time for the player to make a selection, so the `SingleEntityResult` we get back wont initially have a value, we have to wait until the player chooses something, which we do using 
-```cs
-yield return new WaitUntil(target.IsReadyOrCancelled);
-```
-This line will have your code pause here and wait until the player has made a decision before continuing.
-
-#### Dealing Damage to the target
-
-```cs
-if (!target.WasCancelled())
-{
-    Entity victim = target.GetResult();
-    GameplayContext.Player.DealDamageTo(victim, baseDamage);
-    GameplayContext.Player.TriggerAttackEvent(victim);
-    outcome.Complete();
-}
-```
+For an in depth example of how to write a Card Behaviour, plase see: **[[This Example|Card Behaviour Example]]**
 
 ## Creating the Stat Block
-right click for statblock
 
+Once you've finished writing your CardData script, return to the unity window and right click on your card script, you'll have an option to create a stat block.
+
+![](https://puu.sh/GxP7T/c2dde8369f.png)
+
+Stat blocks are what the game actually uses to create cards from, its where you define things like the name, the art, the description text, and the values for the stats you defined earlier.
+
+![](https://puu.sh/GxPAW/163e5825f3.png)
+
+Most of these fields are self explanatory, but Description Template is worth explaining. Remember how back when we defined `GenerateStaticDescription()` we added our extra stats to the end of the format line? Well in Description Template, you can put `{0}` into the description template to have those numbers appear in the description. For example, in the case of our card we have `baseDamage` as the first stat, so in our description template we can write "Deals {0} damage" and in game that will show the actual number. If you have more than one stat, you can use additional tags like `{1}` and `{2}` for each additional stat you add.
+
+Once you've defined a stat block file, the card will be accessible in game! Thats it!
+
+**IMPORTANT: Make sure that the Card ID you use is correct, matches the cards document, and doesn't overlap with any other cards that already exist, as this can cause errors.**
 ***
 
 See Related: [[Creating a new Gear Piece]], [[Creating a new Status Effect]]
