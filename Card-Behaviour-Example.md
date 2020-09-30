@@ -1,3 +1,4 @@
+# A worked example using `CPunch`
 Using `CPunch` as an example, lets go over the various things a card behaviour might need to do:
 ```cs
 public override IEnumerator CardBehaviour(CardActionResult outcome)
@@ -27,7 +28,7 @@ public override IEnumerator CardBehaviour(CardActionResult outcome)
 }
 ```
 Lets break this down step by step,
-#### Getting Adjacent enemies
+## Getting Adjacent enemies
 
 Punch is a melee attack, so we only want to be able to target enemies that are adjacent to the player. To get a list of enemies that are adjacent to the player we do:
 ```cs
@@ -35,7 +36,7 @@ List<Entity> adjacentEnts = GridHelper.GetAdjacentEntities(GameplayContext.Grid,
 ```
 `GameplayContext` is an static class which contains useful information such as references to the grid, the player, the UI, and other things. `GridHelper` is another static class and it contains various helpful methods (See also: [[Useful Helper Functions to Know About]]). In this case, we're using `GetAdjacentEntities`, which requires a reference to the grid we're using, and the position we want to check around, we can get both of these from the `GameplayContext` object. This gives us a list of all the entities that are next to that location, which we can then use for the next step.
 
-#### Having the player select one enemy to attack
+## Having the player select one enemy to attack
 
 This step is easy, we want to ask the player to select a single entity as a target from the list we just got, which we can do using 
 ```cs
@@ -48,7 +49,7 @@ yield return new WaitUntil(target.IsReadyOrCancelled);
 ```
 This line will have your code pause here and wait until the player has made a decision before continuing.
 
-#### Dealing Damage to the target
+## Dealing Damage to the target
 
 ```cs
 if (!target.WasCancelled())
