@@ -1,4 +1,4 @@
-StatusEffects are created by extending the abstract `StatusEffect` class, and then implementing the interfaces for the events that are relevant for your desired behaviour. As many event interfaces can be implemented as necessary to access all the required events.
+StatusEffects are created by making a new script that extends the abstract `StatusEffect` class, and then implementing as many interfaces as necessary for the events that are relevant for your desired behaviour.
 
 ## StatusEffect
 All status effects derive from the StatusEffect class, which has two public methods you must implement.
