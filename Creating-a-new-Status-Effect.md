@@ -1,7 +1,7 @@
 StatusEffects are created by making a new script that extends the abstract `StatusEffect` class, and then implementing as many interfaces as necessary for the events that are relevant for your desired behaviour.
 
 ## StatusEffect
-All status effects derive from the StatusEffect class, which has two public methods you must implement.
+All StatusEffects derive from the StatusEffect class, which has two public methods you must implement.
 
 * `GetName()`, which must return the name of the StatusEffect
 * `GetDescription()`, which must return the description test for the StatusEffect
