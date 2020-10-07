@@ -3,10 +3,10 @@ StatusEffects are created by making a new script that extends the abstract `Stat
 ## StatusEffect
 All status effects derive from the StatusEffect class, which has two public methods you must implement.
 
-* `GetName()`, which must return the name of the status effect
-* `GetDescription()`, which must return the description test for the status effect.
+* `GetName()`, which must return the name of the StatusEffect
+* `GetDescription()`, which must return the description test for the StatusEffect
 
-`GetDescription()` specifically is called each time the status effect is updated, so any numbers that change as part of the status effect (e.g. remaining turns, percentage increase, etc) should be inserted into the description. For example, the Charge StatusEffect counts how many punches will be affected by the status before it runs out, and has a `GetDescription` that looks like this:
+`GetDescription()` specifically is called each time the StatusEffect is updated, so any numbers that change as part of the StatusEffect (e.g. remaining turns, percentage increase, etc) should be inserted into the description. For example, the Charge StatusEffect counts how many punches will be affected by the status before it runs out, and has a `GetDescription` that looks like this:
 ```cs
 public override string GetDescription()
 {
